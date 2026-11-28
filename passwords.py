@@ -1,4 +1,29 @@
-# Password strength checker.
+# Password hashing and password strength checker.
+
+import hashlib
+import hmac
+import os
+
+ITERATIONS = 100000   # more rounds = slower to guess passwords
+
+
+def hash_password(password):
+    """Return 'salt$hash'. A new random salt is made for every password."""
+    salt = os.urandom(16)
+    hashed = hashlib.pbkdf2_hmac("sha256", password.encode("utf-8"), salt, ITERATIONS)
+    return salt.hex() + "$" + hashed.hex()
+
+
+def check_password(password, stored):
+    """Hash the typed password with the saved salt and compare."""
+    parts = stored.split("$")
+    if len(parts) != 2:
+        return False
+    salt = bytes.fromhex(parts[0])
+    hashed = hashlib.pbkdf2_hmac("sha256", password.encode("utf-8"), salt, ITERATIONS)
+    # compare_digest is safer than == because it always takes the same time
+    return hmac.compare_digest(hashed.hex(), parts[1])
+
 
 COMMON_PASSWORDS = ["123456", "12345678", "123456789", "password", "password1",
                     "password123", "qwerty", "qwerty123", "abc123", "111111",
