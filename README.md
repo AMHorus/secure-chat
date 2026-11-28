@@ -1,16 +1,39 @@
-# SecureChat - Milestone 2
+# SecureChat
 
 KH4021SCN Introduction to Programming coursework.
+A chat application with a socket server, a Flask website and a SQLite database.
 
-* Stage 1: `server.py` and `client.py` - simple socket chat
-* Stage 2: `app.py` - Flask website with dummy data, signup/login, password checker, chat page
-* Stage 3: `schema.sql` - database schema
+## Files
+
+| File | What it does |
+|---|---|
+| `server.py` | Chat server. One thread per client. Handles login, messages and commands |
+| `client.py` | Terminal chat client (the `ChatClient` class is also used by the website) |
+| `crypto_utils.py` | One-time session key for every connection (RSA + Fernet) |
+| `database.py` | All database functions. Run it to create the database |
+| `passwords.py` | Password hashing (PBKDF2 with salt) and strength checker |
+| `app.py` | Flask website and REST API |
+| `schema.sql` | Database tables |
+| `templates/`, `static/` | HTML, JavaScript and CSS |
+| `tests/` | pytest tests |
 
 ## How to run
 
 ```
-pip install flask
-python server.py
-python client.py
-python app.py      (then open http://127.0.0.1:8000)
+pip install -r requirements.txt
+python database.py      # create chat.db with the demo users
+python server.py        # terminal 1
+python app.py           # terminal 2, then open http://127.0.0.1:8000
+python client.py        # optional terminal client
+```
+
+Demo users: `admin / Admin@12345` (admin), `mod / Mod@123456` (moderator),
+`alice / Alice@12345` and `bob / Bob@123456` (user).
+
+Terminal commands: `/delete <id>`, `/users`, `/ban <name>`, `/unban <name>`, `/role <name> <role>`, `/quit`
+
+## Tests
+
+```
+python -m pytest
 ```
