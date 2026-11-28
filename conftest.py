@@ -6,8 +6,8 @@ import threading
 
 import pytest
 
-# Let the tests import our files from the main folder
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+# Let the tests import our files (they are in the same folder)
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 import database
 import server

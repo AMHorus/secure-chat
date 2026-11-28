@@ -2,6 +2,7 @@
 
 KH4021SCN Introduction to Programming coursework.
 A chat application with a socket server, a Flask website and a SQLite database.
+All files are in one folder.
 
 ## Files
 
@@ -14,8 +15,9 @@ A chat application with a socket server, a Flask website and a SQLite database.
 | `passwords.py` | Password hashing (PBKDF2 with salt) and strength checker |
 | `app.py` | Flask website and REST API |
 | `schema.sql` | Database tables |
-| `templates/`, `static/` | HTML, JavaScript and CSS |
-| `tests/` | pytest tests |
+| `login.html`, `signup.html`, `chat.html` | Web pages |
+| `style.css`, `signup.js`, `chat.js` | Page design and JavaScript |
+| `conftest.py`, `test_*.py` | pytest tests |
 
 ## How to run
 

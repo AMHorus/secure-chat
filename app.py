@@ -10,9 +10,10 @@
 # Run: python server.py   (first)
 #      python app.py      then open http://127.0.0.1:8000
 
+import os
 import threading
 
-from flask import Flask, jsonify, redirect, render_template, request, session
+from flask import Flask, abort, jsonify, redirect, render_template, request, send_from_directory, session
 
 import database
 from client import ChatClient
@@ -21,8 +22,13 @@ from passwords import is_strong_enough, password_strength
 CHAT_HOST = "127.0.0.1"
 CHAT_PORT = 5050
 
-app = Flask(__name__)
+# All files are in one folder, so the HTML pages are read from this folder
+FOLDER = os.path.dirname(os.path.abspath(__file__))
+app = Flask(__name__, template_folder=FOLDER, static_folder=None)
 app.secret_key = "change-this-secret-key-before-using-it-for-real"
+
+# Only these files can be downloaded by the browser (not app.py etc.)
+STATIC_FILES = ["style.css", "signup.js", "chat.js"]
 
 chat_connections = {}      # username -> ChatClient
 
@@ -80,6 +86,13 @@ def send_to_chat_server(username, text):
 
 
 # ---------- pages ----------
+
+@app.route("/static/<filename>")
+def static_file(filename):
+    if filename not in STATIC_FILES:
+        abort(404)
+    return send_from_directory(FOLDER, filename)
+
 
 @app.route("/")
 def home():
