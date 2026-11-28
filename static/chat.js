@@ -3,6 +3,7 @@
 
 let me = null;
 let lastData = "";
+let lastUsers = "";
 
 function can(permission) {
     return me.permissions.includes(permission);
@@ -92,6 +93,12 @@ async function loadUsers() {
     const response = await fetch("/api/users");
     if (!response.ok) return;
     const users = await response.json();
+
+    // Only redraw if something changed (so a drop-down is not reset while you use it)
+    const data = JSON.stringify(users);
+    if (data === lastUsers) return;
+    lastUsers = data;
+
     const table = document.getElementById("users-table");
     table.innerHTML = "";
 

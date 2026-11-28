@@ -62,9 +62,11 @@ document.getElementById("signup-button").onclick = async function () {
     });
     const data = await response.json();
     if (response.ok) {
-        alert("Account created! You can login now.");
-        window.location = "/login";
+        message.style.color = "green";
+        message.textContent = "Account created! Going to the login page...";
+        setTimeout(function () { window.location = "/login"; }, 1500);
     } else {
+        message.style.color = "red";
         message.textContent = data.error;
     }
 };
