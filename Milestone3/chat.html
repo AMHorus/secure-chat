@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Chat - SecureChat</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="top">
+        <b>SecureChat</b>
+        <span>Logged in as <b id="me"></b> (<span id="role"></span>)
+            <button id="logout-button">Logout</button></span>
+    </div>
+
+    <div class="main">
+        <div class="chat">
+            <div id="messages"></div>
+            <div class="send-row">
+                <input id="text" type="text" placeholder="Write a message..." maxlength="500">
+                <button id="send-button">Send</button>
+            </div>
+            <p id="error" class="error"></p>
+        </div>
+
+        <!-- Only shown to moderators and admins -->
+        <div class="admin" id="admin-panel" style="display: none">
+            <h3>Users</h3>
+            <table id="users-table"></table>
+        </div>
+    </div>
+
+    <script src="/static/chat.js"></script>
+</body>
+</html>

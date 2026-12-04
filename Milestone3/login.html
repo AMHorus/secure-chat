@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Login - SecureChat</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="box">
+        <h1>SecureChat</h1>
+        <h2>Login</h2>
+        <label>Username</label>
+        <input id="username" type="text">
+        <label>Password</label>
+        <input id="password" type="password">
+        <button id="login-button">Login</button>
+        <p id="message" class="error"></p>
+        <p>No account? <a href="/signup">Sign up</a></p>
+    </div>
+
+    <script>
+        // Send the username and password to the backend
+        async function login() {
+            const response = await fetch("/api/login", {
+                method: "POST",
+                headers: {"Content-Type": "application/json"},
+                body: JSON.stringify({
+                    username: document.getElementById("username").value,
+                    password: document.getElementById("password").value
+                })
+            });
+            const data = await response.json();
+            if (response.ok) {
+                window.location = "/chat";
+            } else {
+                document.getElementById("message").textContent = data.error;
+            }
+        }
+
+        document.getElementById("login-button").onclick = login;
+        document.getElementById("password").onkeydown = function (event) {
+            if (event.key === "Enter") login();
+        };
+    </script>
+</body>
+</html>

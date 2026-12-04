@@ -1,0 +1,80 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #eef2f5;
+    margin: 0;
+}
+
+.box {
+    width: 340px;
+    max-width: 90%;
+    margin: 60px auto;
+    background: white;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px #ccc;
+}
+
+h1 { color: #1f5f8b; margin-top: 0; }
+
+label { display: block; margin-top: 12px; }
+
+input, select {
+    width: 100%;
+    padding: 8px;
+    margin-top: 4px;
+    box-sizing: border-box;
+}
+
+button {
+    background-color: #1f5f8b;
+    color: white;
+    border: none;
+    padding: 9px 16px;
+    margin-top: 12px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+button:hover { background-color: #174a6b; }
+
+.error { color: red; }
+
+.bar { height: 8px; background: #ddd; margin-top: 8px; border-radius: 4px; }
+#bar-fill { height: 8px; width: 0; border-radius: 4px; }
+#tips { color: #666; font-size: 13px; }
+
+/* Chat page */
+.top {
+    background: #1f5f8b;
+    color: white;
+    padding: 12px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.top button { margin: 0; background: white; color: #1f5f8b; }
+
+.main { display: flex; gap: 20px; padding: 20px; }
+
+.chat { flex: 1; background: white; padding: 15px; border-radius: 8px; }
+
+#messages { height: 60vh; overflow-y: auto; border: 1px solid #ddd; padding: 10px; }
+
+.message { margin-bottom: 10px; }
+.message .time { color: #888; font-size: 12px; }
+.message .delete { background: none; color: red; padding: 0 5px; margin: 0; }
+
+.send-row { display: flex; gap: 8px; margin-top: 10px; }
+.send-row button { margin: 0; }
+
+.admin { width: 300px; background: white; padding: 15px; border-radius: 8px; }
+.admin table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.admin td { border-bottom: 1px solid #eee; padding: 5px 2px; }
+.admin button { margin: 0; padding: 4px 8px; }
+.admin select { width: auto; padding: 3px; margin: 0; }
+
+@media (max-width: 700px) {
+    .main { flex-direction: column; }
+    .admin { width: auto; }
+}

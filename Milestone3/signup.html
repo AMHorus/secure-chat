@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sign up - SecureChat</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="box">
+        <h1>SecureChat</h1>
+        <h2>Create account</h2>
+        <label>Username (3 to 20 letters, numbers or _)</label>
+        <input id="username" type="text">
+        <label>Password</label>
+        <input id="password" type="password">
+        <div class="bar"><div id="bar-fill"></div></div>
+        <p id="strength-label">Type a password</p>
+        <ul id="tips"></ul>
+        <label>Repeat password</label>
+        <input id="password2" type="password">
+        <button id="signup-button">Sign up</button>
+        <p id="message" class="error"></p>
+        <p>Have an account? <a href="/login">Login</a></p>
+    </div>
+    <script src="/static/signup.js"></script>
+</body>
+</html>
